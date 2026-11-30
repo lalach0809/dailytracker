@@ -853,6 +853,11 @@
     return `${h}:${m}`;
   }
 
+  function normalizeTime(t) {
+    if (!t) return '00:00';
+    return minToTime(timeToMin(t));
+  }
+
   function getPrev5MinTime() {
     const now = new Date();
     const min = Math.floor((now.getHours() * 60 + now.getMinutes()) / 5) * 5;
@@ -996,7 +1001,7 @@
     document.getElementById('selectedDateLabel').textContent = formatDateKorean(state.selectedDate);
     const dayLogs = state.logs
       .filter(l => l.date === state.selectedDate)
-      .sort((a, b) => a.startTime.localeCompare(b.startTime));
+      .sort((a, b) => (timeToMin(a.startTime) - timeToMin(b.startTime)) || (timeToMin(a.endTime) - timeToMin(b.endTime)));
 
     // Visual 24h bar
     const bar = document.getElementById('timelineBar');
@@ -1027,7 +1032,7 @@
         <div class="log-item">
           <div class="log-color-bar" style="background:${cat.color}"></div>
           <div class="log-time-col">
-            <div class="log-time-range">${l.startTime} - ${l.endTime}</div>
+            <div class="log-time-range">${normalizeTime(l.startTime)} - ${normalizeTime(l.endTime)}</div>
             <div class="log-dur-text">${formatDuration(dur)}</div>
           </div>
           <div class="log-body">
@@ -1150,8 +1155,8 @@
     const log = state.logs.find(l => l.id === id);
     if (!log) return;
     document.getElementById('editId').value = log.id;
-    document.getElementById('startTime').value = log.startTime;
-    document.getElementById('endTime').value = log.endTime;
+    document.getElementById('startTime').value = normalizeTime(log.startTime);
+    document.getElementById('endTime').value = normalizeTime(log.endTime);
     document.getElementById('category').value = log.category;
     document.getElementById('title').value = log.title;
     document.getElementById('memo').value = log.memo || '';
@@ -1259,7 +1264,7 @@
     const headers = ['날짜', '시작시간', '종료시간', '소요시간(분)', '카테고리', '활동내용', '메모'];
     const rows = state.logs
       .slice()
-      .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime))
+      .sort((a, b) => a.date.localeCompare(b.date) || (timeToMin(a.startTime) - timeToMin(b.startTime)) || (timeToMin(a.endTime) - timeToMin(b.endTime)))
       .map(l => [
         l.date, l.startTime, l.endTime,
         Math.max(0, timeToMin(l.endTime) - timeToMin(l.startTime)),
