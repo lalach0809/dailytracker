@@ -469,6 +469,120 @@
       margin-top: 16px;
     }
 
+
+    /* Tips Modal Enhancements */
+    .modal-lg {
+      max-width: 640px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.05rem; }
+    .modal-close-btn {
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 1.15rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .modal-close-btn:hover { background: #f1f5f9; color: var(--text-main); }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tips-section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .tip-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tip-cat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfcfd;
+    }
+    .tip-cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      min-width: 72px;
+      text-align: center;
+      margin-top: 1px;
+    }
+    .tip-cat-desc {
+      font-size: 0.83rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .tip-cat-sub {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+    .tip-rule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .tip-rule-grid { grid-template-columns: 1fr; }
+    }
+    .tip-rule-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--text-sub);
+      line-height: 1.48;
+    }
+    .tip-rule-card strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      font-size: 0.83rem;
+    }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .label-row label { margin-bottom: 0; }
+    .inline-tip-btn {
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .inline-tip-btn:hover { background: var(--primary-soft); }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -501,6 +615,7 @@
       </span>
     </div>
     <div class="header-actions">
+      <button class="btn-outline" id="btnTips" title="카테고리 분류 기준 및 예제 보기">💡 분류 팁</button>
       <button class="btn-outline" id="btnRefresh" title="구글 시트에서 최신 데이터 불러오기">🔄 새로고침</button>
       <button class="btn-outline" id="btnExportCsv" title="현재 기록을 CSV로 저장">📥 CSV 내보내기</button>
     </div>
@@ -560,7 +675,10 @@
             <input type="time" id="endTime" value="10:00" required />
           </div>
           <div class="field">
-            <label for="category">카테고리</label>
+            <div class="label-row">
+              <label for="category">카테고리</label>
+              <button type="button" class="inline-tip-btn" id="btnInlineTips">? 분류 팁</button>
+            </div>
             <select id="category"></select>
           </div>
           <div class="field">
@@ -599,6 +717,80 @@
 
   </section>
 </main>
+
+<!-- Category Tips Modal -->
+<div class="modal-backdrop" id="tipsModal" role="dialog" aria-modal="true" aria-labelledby="tipsModalTitle">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 id="tipsModalTitle">💡 타임로그 카테고리 분류 팁</h2>
+      <button type="button" class="modal-close-btn" id="btnCloseTips" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="tips-section-title">1. 카테고리별 대표 활동 예제</div>
+        <div class="tip-cat-list">
+          <div class="tip-cat-item">
+            <span class="tip-cat-badge" style="background:#dbeafe;color:#2563eb;">회사</span>
+            <div class="tip-cat-desc">
+              <div class="tip-cat-sub">본업 업무 및 대외 활동</div>
+              집중 업무, 회의·미팅, 기획서·제안서 작성, 메일·일정 관리, 출퇴근·외근 이동
+            </div>
+          </div>
+          <div class="tip-cat-item">
+            <span class="tip-cat-badge" style="background:#d1fae5;color:#10b981;">건강</span>
+            <div class="tip-cat-desc">
+              <div class="tip-cat-sub">신체 회복·유지 및 의료 관리</div>
+              러닝, 산책, 스트레칭, 근력 운동, 건강검진, 병원·치과·한의원 진료, 물리치료·마사지
+            </div>
+          </div>
+          <div class="tip-cat-item">
+            <span class="tip-cat-badge" style="background:#ede9fe;color:#8b5cf6;">자기계발</span>
+            <div class="tip-cat-desc">
+              <div class="tip-cat-sub">지식 습득, 역량 강화, 기록·기획</div>
+              독서, 독서 노트 정리, 글쓰기, 강의·다큐·세미나 시청, 코딩·웹앱 제작, 목표 점검
+            </div>
+          </div>
+          <div class="tip-cat-item">
+            <span class="tip-cat-badge" style="background:#fef3c7;color:#d97706;">가정</span>
+            <div class="tip-cat-desc">
+              <div class="tip-cat-sub">가족과의 시간 및 집안 생활 유지</div>
+              가족 식사·대화·외식, 장보기·요리·청소·분리수거, 공과금·차량 관리, 친지 연락·경조사
+            </div>
+          </div>
+          <div class="tip-cat-item">
+            <span class="tip-cat-badge" style="background:#fce7f3;color:#ec4899;">취미/휴식</span>
+            <div class="tip-cat-desc">
+              <div class="tip-cat-sub">즐거움, 재충전, 비목적성 여가</div>
+              TV·영화·유튜브 감상, 음악 감상, 커피 타임, 멍때리기, 트레킹·여행 계획, 지인 모임
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tips-section-title">2. 헷갈리기 쉬운 활동 분류 기준</div>
+        <div class="tip-rule-grid">
+          <div class="tip-rule-card">
+            <strong>🚗 이동 시간</strong>
+            목적지 기준으로 통합합니다. (출퇴근→회사, 가족 외식→가정, 운동→건강) 이동 중 오디오북·독서를 했다면 자기계발로 기록합니다.
+          </div>
+          <div class="tip-rule-card">
+            <strong>📺 TV · 동영상 · 영화</strong>
+            기본은 <b>취미/휴식</b>입니다. 가족과 함께 보면 <b>가정</b>, 다큐·강연·학습 목적 영상은 <b>자기계발</b>로 분류합니다.
+          </div>
+          <div class="tip-rule-card">
+            <strong>🌙 수면 시간</strong>
+            깨어 있는 시간의 비율을 한눈에 보려면 <b>비워두기</b>를 추천합니다. 낮잠만 짧게 <b>취미/휴식</b>으로 남기세요.
+          </div>
+          <div class="tip-rule-card">
+            <strong>⚖️ 경계 구분 (운동 vs 여가 / 혼자 vs 함께)</strong>
+            심박수를 높이는 운동은 <b>건강</b>, 나들이성 트레킹은 <b>취미/휴식</b>. 혼자 쉬는 식사·시청은 <b>취미/휴식</b>, 가족과 함께면 <b>가정</b>입니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1074,6 +1266,18 @@
     a.download = `timelog_${todayStr}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  });
+
+  // Category Tips Modal
+  const tipsModal = document.getElementById('tipsModal');
+  const openTips = () => tipsModal.classList.add('open');
+  const closeTips = () => tipsModal.classList.remove('open');
+  document.getElementById('btnTips').addEventListener('click', openTips);
+  document.getElementById('btnInlineTips').addEventListener('click', openTips);
+  document.getElementById('btnCloseTips').addEventListener('click', closeTips);
+  tipsModal.addEventListener('click', (e) => { if (e.target === tipsModal) closeTips(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && tipsModal.classList.contains('open')) closeTips();
   });
 
   // ===== 7. Initialize =====
