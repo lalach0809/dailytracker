@@ -693,7 +693,7 @@
           <button type="button" class="chip-btn" data-add="60">+1시간</button>
           <button type="button" class="chip-btn" data-add="90">+1시간 30분</button>
           <button type="button" class="chip-btn" data-add="120">+2시간</button>
-          <button type="button" class="chip-btn" id="btnNowStart">현재 시각을 시작으로</button>
+          <button type="button" class="chip-btn" id="btnNowStart">현재 시각으로 (5분 단위)</button>
         </div>
 
         <div style="display: flex; gap: 10px; align-items: center;">
@@ -851,6 +851,18 @@
     const h = String(Math.floor(clamped / 60)).padStart(2, '0');
     const m = String(clamped % 60).padStart(2, '0');
     return `${h}:${m}`;
+  }
+
+  function getPrev5MinTime() {
+    const now = new Date();
+    const min = Math.floor((now.getHours() * 60 + now.getMinutes()) / 5) * 5;
+    return minToTime(min);
+  }
+
+  function setDefaultTimesToPrev5Min() {
+    const t = getPrev5MinTime();
+    document.getElementById('startTime').value = t;
+    document.getElementById('endTime').value = t;
   }
 
   function formatDuration(min) {
@@ -1124,9 +1136,8 @@
       };
       state.logs.push(newLog);
       saveLocal();
-      // Next entry convenience: move startTime to previous endTime
-      document.getElementById('startTime').value = endTime;
-      document.getElementById('endTime').value = minToTime(timeToMin(endTime) + 60);
+      // Reset start/end times to the nearest previous 5-minute interval
+      setDefaultTimesToPrev5Min();
       document.getElementById('title').value = '';
       document.getElementById('memo').value = '';
       renderAll();
@@ -1155,6 +1166,7 @@
     document.getElementById('memo').value = '';
     document.getElementById('btnSubmit').textContent = '+ 기록 추가';
     document.getElementById('btnCancelEdit').style.display = 'none';
+    setDefaultTimesToPrev5Min();
   }
 
   window.deleteLog = async function(id) {
@@ -1200,10 +1212,7 @@
   });
 
   document.getElementById('btnNowStart').addEventListener('click', () => {
-    const now = new Date();
-    const min = Math.floor((now.getHours() * 60 + now.getMinutes()) / 10) * 10;
-    document.getElementById('startTime').value = minToTime(min);
-    document.getElementById('endTime').value = minToTime(min + 60);
+    setDefaultTimesToPrev5Min();
   });
 
   document.getElementById('prevMonth').addEventListener('click', () => {
@@ -1284,6 +1293,7 @@
   function init() {
     const catSelect = document.getElementById('category');
     catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    setDefaultTimesToPrev5Min();
     renderAll();
     if (state.gasUrl) {
       syncFromSheet();
