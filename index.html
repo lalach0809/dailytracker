@@ -583,6 +583,42 @@
     }
     .inline-tip-btn:hover { background: var(--primary-soft); }
 
+
+    .memo-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #memo {
+      min-height: 185px;
+      resize: vertical;
+      line-height: 1.55;
+      padding: 10px 12px;
+    }
+    .form-submit-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .now-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .now-icon-btn:hover {
+      background: #dbeafe;
+      color: var(--primary-hover);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -667,7 +703,10 @@
         <input type="hidden" id="editId" value="" />
         <div class="form-grid">
           <div class="field">
-            <label for="startTime">시작 시간</label>
+            <div class="label-row">
+              <label for="startTime">시작 시간</label>
+              <button type="button" class="now-icon-btn" id="btnNowIcon" title="시작·종료 시간을 현재 시각으로 설정">🕒 현재</button>
+            </div>
             <input type="time" id="startTime" value="09:00" required />
           </div>
           <div class="field">
@@ -696,12 +735,15 @@
           <button type="button" class="chip-btn" id="btnNowStart">현재 시각으로 (5분 단위)</button>
         </div>
 
-        <div style="display: flex; gap: 10px; align-items: center;">
-          <div class="field" style="flex: 1;">
-            <input type="text" id="memo" placeholder="메모 (선택 사항)" />
+        <div class="memo-row">
+          <div class="field">
+            <label for="memo">메모 (선택 사항)</label>
+            <textarea id="memo" rows="6" placeholder="메모 (선택 사항) - 여러 줄 입력 가능"></textarea>
           </div>
-          <button type="submit" class="btn-primary" id="btnSubmit" style="white-space: nowrap; height: 37px;">+ 기록 추가</button>
-          <button type="button" class="btn-outline" id="btnCancelEdit" style="display: none; white-space: nowrap; height: 37px;">취소</button>
+          <div class="form-submit-row">
+            <button type="button" class="btn-outline" id="btnCancelEdit" style="display: none; white-space: nowrap; height: 38px;">취소</button>
+            <button type="submit" class="btn-primary" id="btnSubmit" style="white-space: nowrap; height: 38px; padding: 8px 18px;">+ 기록 추가</button>
+          </div>
         </div>
       </form>
 
@@ -868,6 +910,18 @@
     const t = getPrev5MinTime();
     document.getElementById('startTime').value = t;
     document.getElementById('endTime').value = t;
+  }
+
+  function getExactCurrentTime() {
+    const now = new Date();
+    return minToTime(now.getHours() * 60 + now.getMinutes());
+  }
+
+  function setTimesToExactNow() {
+    const t = getExactCurrentTime();
+    document.getElementById('startTime').value = t;
+    document.getElementById('endTime').value = t;
+    showToast(`현재 시각(${t})으로 설정되었습니다.`);
   }
 
   function formatDuration(min) {
@@ -1218,6 +1272,10 @@
 
   document.getElementById('btnNowStart').addEventListener('click', () => {
     setDefaultTimesToPrev5Min();
+  });
+
+  document.getElementById('btnNowIcon').addEventListener('click', () => {
+    setTimesToExactNow();
   });
 
   document.getElementById('prevMonth').addEventListener('click', () => {
