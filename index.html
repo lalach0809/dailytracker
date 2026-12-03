@@ -21,6 +21,7 @@
       --danger: #ef4444;
       --danger-soft: #fef2f2;
       --success: #10b981;
+      --success-soft: #ecfdf5;
       --radius: 12px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
@@ -83,6 +84,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Buttons */
@@ -101,6 +103,13 @@
       padding: 8px 14px;
     }
     .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    .btn-success:hover { background: #059669; }
     .btn-outline {
       background: var(--surface);
       color: var(--text-main);
@@ -274,15 +283,78 @@
       align-items: center;
       gap: 8px;
     }
-    .form-grid {
+
+    /* Category & Subcategory Selector */
+    .cat-selector-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .cat-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .cat-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+    .cat-pill:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .cat-pill.active {
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    }
+
+    .subcat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .subcat-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+    }
+    .subcat-pill:hover { background: #f1f5f9; color: var(--text-main); }
+    .subcat-pill.active {
+      font-weight: 700;
+      border-width: 1.5px;
+    }
+
+    .time-detail-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr 1fr 1.6fr;
       gap: 10px;
       margin-bottom: 10px;
     }
-    @media (max-width: 640px) {
-      .form-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 680px) {
+      .time-detail-grid { grid-template-columns: 1fr 1fr; }
+      .time-detail-grid .detail-field { grid-column: span 2; }
     }
+
     .field label {
       display: block;
       font-size: 0.78rem;
@@ -335,8 +407,18 @@
     .timeline-seg {
       position: absolute;
       top: 0; bottom: 0;
-      min-width: 3px;
+      min-width: 4px;
       opacity: 0.9;
+    }
+    .timeline-seg.ongoing {
+      opacity: 0.75;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.35),
+        rgba(255,255,255,0.35) 4px,
+        transparent 4px,
+        transparent 8px
+      );
     }
     .timeline-ticks {
       display: flex;
@@ -350,8 +432,8 @@
     .log-list { display: flex; flex-direction: column; gap: 10px; }
     .log-item {
       display: flex;
-      align-items: stretch;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
       padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -359,13 +441,23 @@
       transition: border-color 0.15s ease;
     }
     .log-item:hover { border-color: var(--border-strong); }
+    .log-item.is-ongoing {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .log-item-main {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .log-color-bar {
       width: 5px;
       border-radius: 999px;
       flex-shrink: 0;
     }
     .log-time-col {
-      min-width: 96px;
+      min-width: 102px;
       flex-shrink: 0;
     }
     .log-time-range {
@@ -377,11 +469,23 @@
       font-size: 0.75rem;
       color: var(--text-muted);
     }
-    .log-body { flex: 1; min-width: 0; }
+    .ongoing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #2563eb;
+      background: #dbeafe;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .log-body { flex: 1; min-width: 160px; }
     .log-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .cat-badge {
@@ -389,6 +493,14 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
+    }
+    .subcat-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-main);
     }
     .log-title {
       font-size: 0.92rem;
@@ -404,8 +516,35 @@
     .log-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* Inline End Time Setter */
+    .inline-end-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      margin-left: 17px;
+    }
+    .inline-end-box label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-hover);
+    }
+    .inline-end-box input[type="time"] {
+      padding: 5px 8px;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      background: #fff;
     }
 
     .empty-state {
@@ -416,29 +555,6 @@
       border: 1px dashed var(--border-strong);
       border-radius: 10px;
     }
-
-    /* Accordion */
-    details.accordion {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      margin-top: 16px;
-      overflow: hidden;
-    }
-    details.accordion summary {
-      padding: 12px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    details.accordion summary::-webkit-details-marker { display: none; }
-    details.accordion[open] summary { border-bottom: 1px solid var(--border); }
-    .accordion-body { padding: 14px 16px; font-size: 0.84rem; color: var(--text-sub); }
-    .accordion-body ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 
     /* Modal */
     .modal-backdrop {
@@ -460,19 +576,8 @@
       padding: 22px;
       box-shadow: 0 20px 25px -5px rgba(0,0,0,0.12);
     }
-    .modal h2 { font-size: 1.05rem; margin-bottom: 8px; }
-    .modal p { font-size: 0.84rem; color: var(--text-sub); margin-bottom: 14px; }
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-
-    /* Tips Modal Enhancements */
     .modal-lg {
-      max-width: 640px;
+      max-width: 660px;
       max-height: 85vh;
       display: flex;
       flex-direction: column;
@@ -571,18 +676,18 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 4px;
+      gap: 4px;
     }
     .label-row label { margin-bottom: 0; }
     .inline-tip-btn {
       background: transparent;
       color: var(--primary);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 0 4px;
+      padding: 1px 5px;
       border-radius: 4px;
     }
     .inline-tip-btn:hover { background: var(--primary-soft); }
-
 
     .memo-row {
       display: flex;
@@ -590,7 +695,7 @@
       gap: 10px;
     }
     #memo {
-      min-height: 185px;
+      min-height: 110px;
       resize: vertical;
       line-height: 1.55;
       padding: 10px 12px;
@@ -599,6 +704,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .now-icon-btn {
       display: inline-flex;
@@ -618,6 +724,17 @@
       background: #dbeafe;
       color: var(--primary-hover);
     }
+    .clear-icon-btn {
+      background: #f1f5f9;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .clear-icon-btn:hover { background: #e2e8f0; color: var(--text-main); }
 
     /* Toast */
     .toast {
@@ -664,7 +781,7 @@
     <div class="card">
       <div class="cal-header">
         <button class="btn-ghost btn-sm" id="prevMonth">◀</button>
-        <div class="cal-month-label" id="calMonthLabel">2026년 11월</div>
+        <div class="cal-month-label" id="calMonthLabel">2026년 12월</div>
         <button class="btn-ghost btn-sm" id="nextMonth">▶</button>
       </div>
       <div class="cal-grid" id="calGrid"></div>
@@ -691,7 +808,7 @@
     <div class="card">
       <div class="date-bar">
         <div class="selected-date-title">
-          <span id="selectedDateLabel">2026년 11월 30일 (월)</span>
+          <span id="selectedDateLabel">2026년 12월 3일 (목)</span>
         </div>
         <div style="display: flex; gap: 8px;">
           <button class="btn-outline btn-sm" id="btnLoadRoutine">📋 기본 루틴 채우기</button>
@@ -701,28 +818,45 @@
       <!-- Entry Form -->
       <form id="logForm">
         <input type="hidden" id="editId" value="" />
-        <div class="form-grid">
+        <input type="hidden" id="category" value="회사" />
+        <input type="hidden" id="subCategory" value="출근" />
+
+        <!-- Category & Subcategory Selection -->
+        <div class="cat-selector-box">
+          <div class="cat-group-label">
+            <span>1. 대분류 선택</span>
+            <button type="button" class="inline-tip-btn" id="btnInlineTips">? 분류 팁</button>
+          </div>
+          <div class="cat-pills" id="catPills"></div>
+
+          <div class="cat-group-label" style="margin-bottom: 6px;">
+            <span>2. 중분류 선택</span>
+          </div>
+          <div class="subcat-pills" id="subcatPills"></div>
+        </div>
+
+        <!-- Time & Detail -->
+        <div class="time-detail-grid">
           <div class="field">
             <div class="label-row">
-              <label for="startTime">시작 시간</label>
-              <button type="button" class="now-icon-btn" id="btnNowIcon" title="시작·종료 시간을 현재 시각으로 설정">🕒 현재</button>
+              <label for="startTime">시작 시간 *</label>
+              <button type="button" class="now-icon-btn" id="btnNowStartOnly" title="현재 시각으로 시작 (종료 시간 비움)">🕒 지금 시작</button>
             </div>
             <input type="time" id="startTime" value="09:00" required />
           </div>
           <div class="field">
-            <label for="endTime">종료 시간</label>
-            <input type="time" id="endTime" value="10:00" required />
-          </div>
-          <div class="field">
             <div class="label-row">
-              <label for="category">카테고리</label>
-              <button type="button" class="inline-tip-btn" id="btnInlineTips">? 분류 팁</button>
+              <label for="endTime">종료 시간 (선택)</label>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="now-icon-btn" id="btnEndNow" title="종료 시간을 현재 시각으로">현재</button>
+                <button type="button" class="clear-icon-btn" id="btnClearEnd" title="종료 시간 비우기 (진행 중으로 기록)">비우기</button>
+              </div>
             </div>
-            <select id="category"></select>
+            <input type="time" id="endTime" value="" placeholder="나중에 입력 가능" />
           </div>
-          <div class="field">
-            <label for="title">활동 내용</label>
-            <input type="text" id="title" placeholder="예: 기획서 작성, 5km 러닝" required />
+          <div class="field detail-field">
+            <label for="detailTitle">상세 내용 (선택 사항)</label>
+            <input type="text" id="detailTitle" placeholder="비워두면 선택한 중분류 이름으로 저장됩니다" />
           </div>
         </div>
 
@@ -732,13 +866,13 @@
           <button type="button" class="chip-btn" data-add="60">+1시간</button>
           <button type="button" class="chip-btn" data-add="90">+1시간 30분</button>
           <button type="button" class="chip-btn" data-add="120">+2시간</button>
-          <button type="button" class="chip-btn" id="btnNowStart">현재 시각으로 (5분 단위)</button>
+          <button type="button" class="chip-btn" id="btnNow5Min">시작을 현재(5분 단위)로</button>
         </div>
 
         <div class="memo-row">
           <div class="field">
             <label for="memo">메모 (선택 사항)</label>
-            <textarea id="memo" rows="6" placeholder="메모 (선택 사항) - 여러 줄 입력 가능"></textarea>
+            <textarea id="memo" rows="4" placeholder="메모 (선택 사항) - 여러 줄 입력 가능"></textarea>
           </div>
           <div class="form-submit-row">
             <button type="button" class="btn-outline" id="btnCancelEdit" style="display: none; white-space: nowrap; height: 38px;">취소</button>
@@ -756,7 +890,6 @@
       <!-- Daily Logs List -->
       <div class="log-list" id="logList"></div>
     </div>
-
   </section>
 </main>
 
@@ -769,64 +902,28 @@
     </div>
     <div class="modal-body">
       <div>
-        <div class="tips-section-title">1. 카테고리별 대표 활동 예제</div>
-        <div class="tip-cat-list">
-          <div class="tip-cat-item">
-            <span class="tip-cat-badge" style="background:#dbeafe;color:#2563eb;">회사</span>
-            <div class="tip-cat-desc">
-              <div class="tip-cat-sub">본업 업무 및 대외 활동</div>
-              집중 업무, 회의·미팅, 기획서·제안서 작성, 메일·일정 관리, 출퇴근·외근 이동
-            </div>
-          </div>
-          <div class="tip-cat-item">
-            <span class="tip-cat-badge" style="background:#d1fae5;color:#10b981;">건강</span>
-            <div class="tip-cat-desc">
-              <div class="tip-cat-sub">신체 회복·유지 및 의료 관리</div>
-              러닝, 산책, 스트레칭, 근력 운동, 건강검진, 병원·치과·한의원 진료, 물리치료·마사지
-            </div>
-          </div>
-          <div class="tip-cat-item">
-            <span class="tip-cat-badge" style="background:#ede9fe;color:#8b5cf6;">자기계발</span>
-            <div class="tip-cat-desc">
-              <div class="tip-cat-sub">지식 습득, 역량 강화, 기록·기획</div>
-              독서, 독서 노트 정리, 글쓰기, 강의·다큐·세미나 시청, 코딩·웹앱 제작, 목표 점검
-            </div>
-          </div>
-          <div class="tip-cat-item">
-            <span class="tip-cat-badge" style="background:#fef3c7;color:#d97706;">가정</span>
-            <div class="tip-cat-desc">
-              <div class="tip-cat-sub">가족과의 시간 및 집안 생활 유지</div>
-              가족 식사·대화·외식, 장보기·요리·청소·분리수거, 공과금·차량 관리, 친지 연락·경조사
-            </div>
-          </div>
-          <div class="tip-cat-item">
-            <span class="tip-cat-badge" style="background:#fce7f3;color:#ec4899;">취미/휴식</span>
-            <div class="tip-cat-desc">
-              <div class="tip-cat-sub">즐거움, 재충전, 비목적성 여가</div>
-              TV·영화·유튜브 감상, 음악 감상, 커피 타임, 멍때리기, 트레킹·여행 계획, 지인 모임
-            </div>
-          </div>
-        </div>
+        <div class="tips-section-title">1. 대분류별 중분류 구성</div>
+        <div class="tip-cat-list" id="tipsCatList"></div>
       </div>
 
       <div>
-        <div class="tips-section-title">2. 헷갈리기 쉬운 활동 분류 기준</div>
+        <div class="tips-section-title">2. 편리한 기록 활용 팁</div>
         <div class="tip-rule-grid">
           <div class="tip-rule-card">
-            <strong>🚗 이동 시간</strong>
-            목적지 기준으로 통합합니다. (출퇴근→회사, 가족 외식→가정, 운동→건강) 이동 중 오디오북·독서를 했다면 자기계발로 기록합니다.
+            <strong>⏱️ 시작만 먼저 기록하기</strong>
+            활동을 시작할 때 <b>[🕒 지금 시작]</b>을 누르고 종료 시간을 비운 채 추가하세요. 끝난 뒤 목록에서 <b>[⏹ 지금 종료]</b>나 <b>[종료 입력]</b>으로 간편하게 마감할 수 있습니다.
           </div>
           <div class="tip-rule-card">
-            <strong>📺 TV · 동영상 · 영화</strong>
-            기본은 <b>취미/휴식</b>입니다. 가족과 함께 보면 <b>가정</b>, 다큐·강연·학습 목적 영상은 <b>자기계발</b>로 분류합니다.
+            <strong>🚗 이동 시간 분류</strong>
+            목적지 기준으로 통합합니다. (출퇴근→회사, 가족 외식→가정, 예배→교회) 이동 중 독서·강의 시청은 자기계발로 기록합니다.
           </div>
           <div class="tip-rule-card">
-            <strong>🌙 수면 시간</strong>
-            깨어 있는 시간의 비율을 한눈에 보려면 <b>비워두기</b>를 추천합니다. 낮잠만 짧게 <b>취미/휴식</b>으로 남기세요.
+            <strong>📺 영상 시청 구분</strong>
+            유튜브·넷플릭스·TV·스포츠 시청은 <b>취미/휴식</b>, 가족과 함께 보면 <b>가정</b>, 학습·강연 목적 동영상 시청은 <b>자기계발</b>로 분류합니다.
           </div>
           <div class="tip-rule-card">
-            <strong>⚖️ 경계 구분 (운동 vs 여가 / 혼자 vs 함께)</strong>
-            심박수를 높이는 운동은 <b>건강</b>, 나들이성 트레킹은 <b>취미/휴식</b>. 혼자 쉬는 식사·시청은 <b>취미/휴식</b>, 가족과 함께면 <b>가정</b>입니다.
+            <strong>⚖️ 건강 vs 취미/휴식</strong>
+            러닝·마라톤·등산·탁구·족구 등 몸을 움직이는 활동은 <b>건강</b>, 운동 경기 관람(운동시청)이나 휴식은 <b>취미/휴식</b>으로 구분합니다.
           </div>
         </div>
       </div>
@@ -839,19 +936,56 @@
 <script>
   // ===== 1. Configuration & State =====
   const CATEGORIES = [
-    { name: '회사', color: '#2563eb', bg: '#dbeafe' },
-    { name: '건강', color: '#10b981', bg: '#d1fae5' },
-    { name: '자기계발', color: '#8b5cf6', bg: '#ede9fe' },
-    { name: '가정', color: '#f59e0b', bg: '#fef3c7' },
-    { name: '취미/휴식', color: '#ec4899', bg: '#fce7f3' }
+    {
+      name: '회사',
+      color: '#2563eb',
+      bg: '#dbeafe',
+      desc: '본업 업무 및 대외 활동',
+      subs: ['출근', '퇴근', '점심', '주간회의', '내부회의', '문서 작성', '고객회의', '출장', '워크숍', '회식', '기타 업무']
+    },
+    {
+      name: '건강',
+      color: '#10b981',
+      bg: '#d1fae5',
+      desc: '신체 단련, 운동 및 의료 관리',
+      subs: ['러닝', '마라톤 대회', '걷기', '팔굽혀펴기', '등산', '트래킹', '탁구', '족구', '스트레칭', '병원/검진']
+    },
+    {
+      name: '자기계발',
+      color: '#8b5cf6',
+      bg: '#ede9fe',
+      desc: '지식 습득, 역량 강화 및 기록',
+      subs: ['독서', '독서 노트 정리', '동영상 시청', '글쓰기', '강의/세미나', '하루 정리']
+    },
+    {
+      name: '가정',
+      color: '#f59e0b',
+      bg: '#fef3c7',
+      desc: '가족과의 시간 및 가정 관리',
+      subs: ['외식', '가족모임', '쇼핑', '가족 식사', '집안일/장보기', '차량/집 관리']
+    },
+    {
+      name: '취미/휴식',
+      color: '#ec4899',
+      bg: '#fce7f3',
+      desc: '재충전, 영상 감상 및 여가',
+      subs: ['유튜브 시청', '넷플릭스', '영화감상', 'TV시청', '운동시청', '커피/휴식', '낮잠']
+    },
+    {
+      name: '교회',
+      color: '#0ea5e9',
+      bg: '#e0f2fe',
+      desc: '신앙 생활 및 교회 공동체 활동',
+      subs: ['예배', '성가대', '모임', '야유회', '봉사/기도']
+    }
   ];
 
   const DEFAULT_ROUTINE = [
-    { startTime: '06:30', endTime: '07:30', category: '건강', title: '아침 운동 / 스트레칭', memo: '' },
-    { startTime: '09:00', endTime: '12:00', category: '회사', title: '오전 집중 업무', memo: '' },
-    { startTime: '13:00', endTime: '18:00', category: '회사', title: '오후 업무 및 미팅', memo: '' },
-    { startTime: '19:00', endTime: '20:30', category: '가정', title: '저녁 식사 및 가족 시간', memo: '' },
-    { startTime: '21:00', endTime: '22:00', category: '자기계발', title: '독서 및 하루 정리', memo: '' }
+    { startTime: '06:30', endTime: '07:30', category: '건강', title: '러닝', memo: '' },
+    { startTime: '08:00', endTime: '09:00', category: '회사', title: '출근', memo: '' },
+    { startTime: '12:00', endTime: '13:00', category: '회사', title: '점심', memo: '' },
+    { startTime: '18:00', endTime: '19:00', category: '회사', title: '퇴근', memo: '' },
+    { startTime: '21:00', endTime: '22:00', category: '자기계발', title: '독서', memo: '' }
   ];
 
   const STORAGE_KEY_LOGS = 'timelog_entries_v1';
@@ -861,9 +995,12 @@
   let state = {
     selectedDate: todayStr,
     viewYear: new Date().getFullYear(),
-    viewMonth: new Date().getMonth(), // 0-indexed
-    statScope: 'day', // 'day' | 'month'
+    viewMonth: new Date().getMonth(),
+    statScope: 'day',
     gasUrl: GAS_URL,
+    selectedCategory: CATEGORIES[0].name,
+    selectedSubCategory: CATEGORIES[0].subs[0],
+    inlineEndEditId: null,
     logs: JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]')
   };
 
@@ -883,9 +1020,9 @@
   }
 
   function timeToMin(t) {
-    if (!t) return 0;
-    const [h, m] = t.split(':').map(Number);
-    return h * 60 + m;
+    if (!t || !String(t).includes(':')) return 0;
+    const [h, m] = String(t).split(':').map(Number);
+    return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
   }
 
   function minToTime(min) {
@@ -896,7 +1033,7 @@
   }
 
   function normalizeTime(t) {
-    if (!t) return '00:00';
+    if (!t || !String(t).trim()) return '';
     return minToTime(timeToMin(t));
   }
 
@@ -906,22 +1043,14 @@
     return minToTime(min);
   }
 
-  function setDefaultTimesToPrev5Min() {
-    const t = getPrev5MinTime();
-    document.getElementById('startTime').value = t;
-    document.getElementById('endTime').value = t;
-  }
-
   function getExactCurrentTime() {
     const now = new Date();
     return minToTime(now.getHours() * 60 + now.getMinutes());
   }
 
-  function setTimesToExactNow() {
-    const t = getExactCurrentTime();
-    document.getElementById('startTime').value = t;
-    document.getElementById('endTime').value = t;
-    showToast(`현재 시각(${t})으로 설정되었습니다.`);
+  function setDefaultStartOnly() {
+    document.getElementById('startTime').value = getPrev5MinTime();
+    document.getElementById('endTime').value = '';
   }
 
   function formatDuration(min) {
@@ -934,7 +1063,30 @@
   }
 
   function getCategoryObj(name) {
-    return CATEGORIES.find(c => c.name === name) || { name, color: '#64748b', bg: '#f1f5f9' };
+    return CATEGORIES.find(c => c.name === name) || { name, color: '#64748b', bg: '#f1f5f9', subs: [] };
+  }
+
+  // 기존 시트 데이터(title)에서 중분류와 상세내용 분리
+  function parseTitleParts(categoryName, titleStr) {
+    const cat = getCategoryObj(categoryName);
+    const raw = String(titleStr || '').trim();
+    if (!raw) return { sub: '', detail: '' };
+
+    // "중분류 - 상세내용" 형식 확인
+    for (const sub of cat.subs) {
+      if (raw === sub) return { sub, detail: '' };
+      if (raw.startsWith(sub + ' - ')) {
+        return { sub, detail: raw.slice(sub.length + 3).trim() };
+      }
+    }
+    return { sub: '', detail: raw };
+  }
+
+  function buildFullTitle(sub, detail) {
+    const s = (sub || '').trim();
+    const d = (detail || '').trim();
+    if (s && d) return `${s} - ${d}`;
+    return s || d;
   }
 
   function showToast(msg) {
@@ -958,6 +1110,14 @@
       badge.className = 'status-badge status-local';
       badge.innerHTML = '<span class="status-dot"></span>로컬 저장 모드';
     }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   // ===== 3. Google Apps Script API Layer =====
@@ -999,7 +1159,62 @@
     }
   }
 
-  // ===== 4. Rendering Functions =====
+  // ===== 4. Category & Subcategory Selector Rendering =====
+  function renderCategorySelectors() {
+    const catContainer = document.getElementById('catPills');
+    const subContainer = document.getElementById('subcatPills');
+    const activeCat = getCategoryObj(state.selectedCategory);
+
+    catContainer.innerHTML = CATEGORIES.map(c => {
+      const isActive = c.name === state.selectedCategory;
+      const style = isActive
+        ? `background:${c.color}; color:#fff; border-color:${c.color};`
+        : '';
+      return `<button type="button" class="cat-pill ${isActive ? 'active' : ''}" data-cat="${c.name}" style="${style}">${c.name}</button>`;
+    }).join('');
+
+    catContainer.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedCategory = btn.dataset.cat;
+        const nextCat = getCategoryObj(state.selectedCategory);
+        state.selectedSubCategory = nextCat.subs[0] || '';
+        document.getElementById('category').value = state.selectedCategory;
+        document.getElementById('subCategory').value = state.selectedSubCategory;
+        renderCategorySelectors();
+      });
+    });
+
+    subContainer.innerHTML = activeCat.subs.map(sub => {
+      const isActive = sub === state.selectedSubCategory;
+      const style = isActive
+        ? `background:${activeCat.bg}; color:${activeCat.color}; border-color:${activeCat.color};`
+        : '';
+      return `<button type="button" class="subcat-pill ${isActive ? 'active' : ''}" data-sub="${sub}" style="${style}">${sub}</button>`;
+    }).join('');
+
+    subContainer.querySelectorAll('.subcat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedSubCategory = btn.dataset.sub;
+        document.getElementById('subCategory').value = state.selectedSubCategory;
+        renderCategorySelectors();
+      });
+    });
+  }
+
+  function renderTipsContent() {
+    const container = document.getElementById('tipsCatList');
+    container.innerHTML = CATEGORIES.map(c => `
+      <div class="tip-cat-item">
+        <span class="tip-cat-badge" style="background:${c.bg};color:${c.color};">${c.name}</span>
+        <div class="tip-cat-desc">
+          <div class="tip-cat-sub">${c.desc}</div>
+          ${c.subs.join(', ')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ===== 5. Rendering Functions =====
   function renderCalendar() {
     const grid = document.getElementById('calGrid');
     const label = document.getElementById('calMonthLabel');
@@ -1012,19 +1227,16 @@
     const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
     const prevDays = new Date(state.viewYear, state.viewMonth, 0).getDate();
 
-    // Map logs by date for dots
     const logsByDate = {};
     for (const log of state.logs) {
       if (!logsByDate[log.date]) logsByDate[log.date] = new Set();
       logsByDate[log.date].add(log.category);
     }
 
-    // Previous month padding
     for (let i = firstDay - 1; i >= 0; i--) {
       html += `<div class="cal-day other-month">${prevDays - i}</div>`;
     }
 
-    // Current month days
     for (let day = 1; day <= daysInMonth; day++) {
       const dStr = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       const classes = ['cal-day'];
@@ -1045,6 +1257,7 @@
     grid.querySelectorAll('.cal-day[data-date]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.selectedDate = btn.dataset.date;
+        state.inlineEndEditId = null;
         cancelEdit();
         renderAll();
       });
@@ -1055,17 +1268,20 @@
     document.getElementById('selectedDateLabel').textContent = formatDateKorean(state.selectedDate);
     const dayLogs = state.logs
       .filter(l => l.date === state.selectedDate)
-      .sort((a, b) => (timeToMin(a.startTime) - timeToMin(b.startTime)) || (timeToMin(a.endTime) - timeToMin(b.endTime)));
+      .sort((a, b) => (timeToMin(a.startTime) - timeToMin(b.startTime)) || (timeToMin(a.endTime || '23:59') - timeToMin(b.endTime || '23:59')));
 
     // Visual 24h bar
     const bar = document.getElementById('timelineBar');
+    const nowMin = timeToMin(getExactCurrentTime());
     bar.innerHTML = dayLogs.map(l => {
       const s = timeToMin(l.startTime);
-      const e = timeToMin(l.endTime);
+      const hasEnd = Boolean(normalizeTime(l.endTime));
+      const e = hasEnd ? timeToMin(l.endTime) : (state.selectedDate === todayStr && nowMin > s ? nowMin : s + 15);
       const left = (s / 1440) * 100;
-      const width = Math.max(((e - s) / 1440) * 100, 0.5);
+      const width = Math.max(((e - s) / 1440) * 100, 0.7);
       const cat = getCategoryObj(l.category);
-      return `<div class="timeline-seg" style="left:${left}%;width:${width}%;background:${cat.color};" title="${l.startTime}~${l.endTime} [${l.category}] ${l.title}"></div>`;
+      const timeDesc = hasEnd ? `${normalizeTime(l.startTime)}~${normalizeTime(l.endTime)}` : `${normalizeTime(l.startTime)}~진행 중`;
+      return `<div class="timeline-seg ${hasEnd ? '' : 'ongoing'}" style="left:${left}%;width:${width}%;background:${cat.color};" title="${timeDesc} [${l.category}] ${l.title}"></div>`;
     }).join('');
 
     // List
@@ -1074,32 +1290,57 @@
       list.innerHTML = `
         <div class="empty-state">
           이 날의 타임로그가 아직 없습니다.<br />
-          위 입력창에서 기록을 추가하거나 <strong>기본 루틴 채우기</strong>를 눌러보세요.
+          위에서 대분류·중분류를 고르고 <strong>시작 시간만 눌러</strong> 바로 기록해 보세요.
         </div>`;
       return;
     }
 
     list.innerHTML = dayLogs.map(l => {
       const cat = getCategoryObj(l.category);
-      const dur = Math.max(0, timeToMin(l.endTime) - timeToMin(l.startTime));
+      const sNorm = normalizeTime(l.startTime);
+      const eNorm = normalizeTime(l.endTime);
+      const isOngoing = !eNorm;
+      const dur = isOngoing ? 0 : Math.max(0, timeToMin(eNorm) - timeToMin(sNorm));
+      const { sub, detail } = parseTitleParts(l.category, l.title);
+      const isInlineOpen = state.inlineEndEditId === l.id;
+      const defaultInlineVal = getExactCurrentTime();
+
       return `
-        <div class="log-item">
-          <div class="log-color-bar" style="background:${cat.color}"></div>
-          <div class="log-time-col">
-            <div class="log-time-range">${normalizeTime(l.startTime)} - ${normalizeTime(l.endTime)}</div>
-            <div class="log-dur-text">${formatDuration(dur)}</div>
-          </div>
-          <div class="log-body">
-            <div class="log-top">
-              <span class="cat-badge" style="background:${cat.bg};color:${cat.color}">${l.category}</span>
-              <span class="log-title">${escapeHtml(l.title)}</span>
+        <div class="log-item ${isOngoing ? 'is-ongoing' : ''}">
+          <div class="log-item-main">
+            <div class="log-color-bar" style="background:${cat.color}"></div>
+            <div class="log-time-col">
+              <div class="log-time-range">${sNorm} - ${isOngoing ? '...' : eNorm}</div>
+              ${isOngoing
+                ? `<span class="ongoing-badge">● 진행 중</span>`
+                : `<div class="log-dur-text">${formatDuration(dur)}</div>`
+              }
             </div>
-            ${l.memo ? `<div class="log-memo">${escapeHtml(l.memo)}</div>` : ''}
+            <div class="log-body">
+              <div class="log-top">
+                <span class="cat-badge" style="background:${cat.bg};color:${cat.color}">${escapeHtml(l.category)}</span>
+                ${sub ? `<span class="subcat-badge">${escapeHtml(sub)}</span>` : ''}
+                ${detail ? `<span class="log-title">${escapeHtml(detail)}</span>` : (!sub ? `<span class="log-title">${escapeHtml(l.title)}</span>` : '')}
+              </div>
+              ${l.memo ? `<div class="log-memo">${escapeHtml(l.memo)}</div>` : ''}
+            </div>
+            <div class="log-actions">
+              ${isOngoing ? `
+                <button type="button" class="btn-success" onclick="finishNow('${l.id}')" title="현재 시각으로 종료 시간 기록">⏹ 지금 종료</button>
+                <button type="button" class="btn-outline btn-sm" onclick="toggleInlineEnd('${l.id}')">종료 입력</button>
+              ` : ''}
+              <button type="button" class="btn-ghost btn-sm" onclick="startEdit('${l.id}')">수정</button>
+              <button type="button" class="btn-danger-soft" onclick="deleteLog('${l.id}')">삭제</button>
+            </div>
           </div>
-          <div class="log-actions">
-            <button type="button" class="btn-ghost btn-sm" onclick="startEdit('${l.id}')">수정</button>
-            <button type="button" class="btn-danger-soft" onclick="deleteLog('${l.id}')">삭제</button>
-          </div>
+          ${isInlineOpen ? `
+            <div class="inline-end-box">
+              <label for="inlineEnd_${l.id}">종료 시간 입력:</label>
+              <input type="time" id="inlineEnd_${l.id}" value="${defaultInlineVal}" />
+              <button type="button" class="btn-primary btn-sm" onclick="saveInlineEnd('${l.id}')">저장</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="toggleInlineEnd(null)">닫기</button>
+            </div>
+          ` : ''}
         </div>`;
     }).join('');
   }
@@ -1112,16 +1353,22 @@
 
     const totals = {};
     let grandTotal = 0;
+    let ongoingCount = 0;
     CATEGORIES.forEach(c => totals[c.name] = 0);
 
     for (const l of filtered) {
+      if (!normalizeTime(l.endTime)) {
+        ongoingCount++;
+        continue;
+      }
       const dur = Math.max(0, timeToMin(l.endTime) - timeToMin(l.startTime));
       totals[l.category] = (totals[l.category] || 0) + dur;
       grandTotal += dur;
     }
 
     const scopeLabel = state.statScope === 'day' ? '선택일 합계' : `${state.viewMonth + 1}월 합계`;
-    document.getElementById('statTotal').innerHTML = `${formatDuration(grandTotal)} <span>(${scopeLabel})</span>`;
+    const ongoingText = ongoingCount > 0 ? ` · 진행 중 ${ongoingCount}건` : '';
+    document.getElementById('statTotal').innerHTML = `${formatDuration(grandTotal)} <span>(${scopeLabel}${ongoingText})</span>`;
 
     const bars = document.getElementById('statBars');
     bars.innerHTML = CATEGORIES.map(cat => {
@@ -1140,14 +1387,6 @@
     }).join('');
   }
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
   function renderAll() {
     updateSyncBadge();
     renderCalendar();
@@ -1155,26 +1394,49 @@
     renderStats();
   }
 
-  // ===== 5. CRUD Operations =====
+  // ===== 6. CRUD Operations =====
   document.getElementById('logForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const editId = document.getElementById('editId').value;
     const startTime = document.getElementById('startTime').value;
     const endTime = document.getElementById('endTime').value;
-    const category = document.getElementById('category').value;
-    const title = document.getElementById('title').value.trim();
+    const category = state.selectedCategory;
+    const subCategory = state.selectedSubCategory;
+    const detailTitle = document.getElementById('detailTitle').value.trim();
     const memo = document.getElementById('memo').value.trim();
 
-    const dur = timeToMin(endTime) - timeToMin(startTime);
-    if (dur <= 0) {
-      showToast('종료 시간은 시작 시간보다 뒤여야 합니다.');
+    if (!startTime) {
+      showToast('시작 시간을 입력해 주세요.');
       return;
+    }
+
+    const title = buildFullTitle(subCategory, detailTitle);
+    if (!title) {
+      showToast('중분류를 선택하거나 상세 내용을 입력해 주세요.');
+      return;
+    }
+
+    let dur = 0;
+    if (endTime) {
+      dur = timeToMin(endTime) - timeToMin(startTime);
+      if (dur <= 0) {
+        showToast('종료 시간은 시작 시간보다 뒤여야 합니다.');
+        return;
+      }
     }
 
     if (editId) {
       const idx = state.logs.findIndex(l => l.id === editId);
       if (idx !== -1) {
-        const updated = { ...state.logs[idx], startTime, endTime, durationMin: dur, category, title, memo };
+        const updated = {
+          ...state.logs[idx],
+          startTime,
+          endTime: endTime || '',
+          durationMin: dur,
+          category,
+          title,
+          memo
+        };
         state.logs[idx] = updated;
         saveLocal();
         cancelEdit();
@@ -1187,7 +1449,7 @@
         id: 'TL_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         date: state.selectedDate,
         startTime,
-        endTime,
+        endTime: endTime || '',
         durationMin: dur,
         category,
         title,
@@ -1195,42 +1457,108 @@
       };
       state.logs.push(newLog);
       saveLocal();
-      // Reset start/end times to the nearest previous 5-minute interval
-      setDefaultTimesToPrev5Min();
-      document.getElementById('title').value = '';
+      setDefaultStartOnly();
+      document.getElementById('detailTitle').value = '';
       document.getElementById('memo').value = '';
       renderAll();
-      showToast('기록이 추가되었습니다.');
+      showToast(endTime ? '기록이 추가되었습니다.' : '시작 기록이 추가되었습니다. (종료 시간은 나중에 입력)');
       await sendToSheet('create', { log: newLog });
     }
   });
 
+  // 진행 중 기록 즉시 종료 (현재 시각)
+  window.finishNow = async function(id) {
+    const idx = state.logs.findIndex(l => l.id === id);
+    if (idx === -1) return;
+    const log = state.logs[idx];
+    const nowTime = getExactCurrentTime();
+    const dur = timeToMin(nowTime) - timeToMin(log.startTime);
+
+    if (dur <= 0) {
+      showToast('현재 시각이 시작 시간과 같거나 빠릅니다. [종료 입력]으로 직접 지정해 주세요.');
+      state.inlineEndEditId = id;
+      renderDayLogs();
+      return;
+    }
+
+    const updated = { ...log, endTime: nowTime, durationMin: dur };
+    state.logs[idx] = updated;
+    state.inlineEndEditId = null;
+    saveLocal();
+    renderAll();
+    showToast(`종료 완료 (${normalizeTime(log.startTime)} ~ ${nowTime}, ${formatDuration(dur)})`);
+    await sendToSheet('update', { log: updated });
+  };
+
+  // 인라인 종료 시간 입력창 토글
+  window.toggleInlineEnd = function(id) {
+    state.inlineEndEditId = (state.inlineEndEditId === id) ? null : id;
+    renderDayLogs();
+  };
+
+  // 인라인 종료 시간 저장
+  window.saveInlineEnd = async function(id) {
+    const input = document.getElementById(`inlineEnd_${id}`);
+    if (!input) return;
+    const endTime = input.value;
+    if (!endTime) {
+      showToast('종료 시간을 선택해 주세요.');
+      return;
+    }
+    const idx = state.logs.findIndex(l => l.id === id);
+    if (idx === -1) return;
+    const log = state.logs[idx];
+    const dur = timeToMin(endTime) - timeToMin(log.startTime);
+    if (dur <= 0) {
+      showToast('종료 시간은 시작 시간보다 뒤여야 합니다.');
+      return;
+    }
+
+    const updated = { ...log, endTime, durationMin: dur };
+    state.logs[idx] = updated;
+    state.inlineEndEditId = null;
+    saveLocal();
+    renderAll();
+    showToast(`종료 시간이 저장되었습니다. (${formatDuration(dur)})`);
+    await sendToSheet('update', { log: updated });
+  };
+
   window.startEdit = function(id) {
     const log = state.logs.find(l => l.id === id);
     if (!log) return;
+    state.inlineEndEditId = null;
     document.getElementById('editId').value = log.id;
     document.getElementById('startTime').value = normalizeTime(log.startTime);
     document.getElementById('endTime').value = normalizeTime(log.endTime);
-    document.getElementById('category').value = log.category;
-    document.getElementById('title').value = log.title;
+
+    const catObj = getCategoryObj(log.category);
+    state.selectedCategory = catObj.name;
+    const { sub, detail } = parseTitleParts(log.category, log.title);
+    state.selectedSubCategory = sub || '';
+    document.getElementById('category').value = state.selectedCategory;
+    document.getElementById('subCategory').value = state.selectedSubCategory;
+    renderCategorySelectors();
+
+    document.getElementById('detailTitle').value = detail;
     document.getElementById('memo').value = log.memo || '';
     document.getElementById('btnSubmit').textContent = '수정 저장';
     document.getElementById('btnCancelEdit').style.display = 'inline-block';
-    document.getElementById('title').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   function cancelEdit() {
     document.getElementById('editId').value = '';
-    document.getElementById('title').value = '';
+    document.getElementById('detailTitle').value = '';
     document.getElementById('memo').value = '';
     document.getElementById('btnSubmit').textContent = '+ 기록 추가';
     document.getElementById('btnCancelEdit').style.display = 'none';
-    setDefaultTimesToPrev5Min();
+    setDefaultStartOnly();
   }
 
   window.deleteLog = async function(id) {
     if (!confirm('이 활동 기록을 삭제할까요?')) return;
     state.logs = state.logs.filter(l => l.id !== id);
+    if (state.inlineEndEditId === id) state.inlineEndEditId = null;
     saveLocal();
     renderAll();
     showToast('기록이 삭제되었습니다.');
@@ -1259,7 +1587,7 @@
     await sendToSheet('bulk_create', { logs: newLogs });
   });
 
-  // ===== 6. UI Event Listeners =====
+  // ===== 7. UI Event Listeners =====
   document.getElementById('btnCancelEdit').addEventListener('click', cancelEdit);
 
   document.querySelectorAll('.chip-btn[data-add]').forEach(btn => {
@@ -1270,12 +1598,23 @@
     });
   });
 
-  document.getElementById('btnNowStart').addEventListener('click', () => {
-    setDefaultTimesToPrev5Min();
+  document.getElementById('btnNowStartOnly').addEventListener('click', () => {
+    const now = getExactCurrentTime();
+    document.getElementById('startTime').value = now;
+    document.getElementById('endTime').value = '';
+    showToast(`시작 시각(${now}) 설정됨 · 종료 시간은 비워두었습니다.`);
   });
 
-  document.getElementById('btnNowIcon').addEventListener('click', () => {
-    setTimesToExactNow();
+  document.getElementById('btnEndNow').addEventListener('click', () => {
+    document.getElementById('endTime').value = getExactCurrentTime();
+  });
+
+  document.getElementById('btnClearEnd').addEventListener('click', () => {
+    document.getElementById('endTime').value = '';
+  });
+
+  document.getElementById('btnNow5Min').addEventListener('click', () => {
+    document.getElementById('startTime').value = getPrev5MinTime();
   });
 
   document.getElementById('prevMonth').addEventListener('click', () => {
@@ -1311,7 +1650,7 @@
 
   document.getElementById('btnRefresh').addEventListener('click', () => {
     if (!state.gasUrl) {
-      showToast('먼저 우측 상단 [시트 연동 설정]에서 URL을 등록해 주세요.');
+      showToast('구글 시트 연동 URL이 설정되어 있지 않습니다.');
       return;
     }
     syncFromSheet();
@@ -1322,14 +1661,20 @@
     const headers = ['날짜', '시작시간', '종료시간', '소요시간(분)', '카테고리', '활동내용', '메모'];
     const rows = state.logs
       .slice()
-      .sort((a, b) => a.date.localeCompare(b.date) || (timeToMin(a.startTime) - timeToMin(b.startTime)) || (timeToMin(a.endTime) - timeToMin(b.endTime)))
-      .map(l => [
-        l.date, l.startTime, l.endTime,
-        Math.max(0, timeToMin(l.endTime) - timeToMin(l.startTime)),
-        l.category,
-        `"${(l.title || '').replace(/"/g, '""')}"`,
-        `"${(l.memo || '').replace(/"/g, '""')}"`
-      ].join(','));
+      .sort((a, b) => a.date.localeCompare(b.date) || (timeToMin(a.startTime) - timeToMin(b.startTime)))
+      .map(l => {
+        const hasEnd = Boolean(normalizeTime(l.endTime));
+        const dur = hasEnd ? Math.max(0, timeToMin(l.endTime) - timeToMin(l.startTime)) : '';
+        return [
+          l.date,
+          normalizeTime(l.startTime),
+          hasEnd ? normalizeTime(l.endTime) : '진행 중',
+          dur,
+          l.category,
+          `"${(l.title || '').replace(/"/g, '""')}"`,
+          `"${(l.memo || '').replace(/"/g, '""')}"`
+        ].join(',');
+      });
     const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -1352,11 +1697,11 @@
     if (e.key === 'Escape' && tipsModal.classList.contains('open')) closeTips();
   });
 
-  // ===== 7. Initialize =====
+  // ===== 8. Initialize =====
   function init() {
-    const catSelect = document.getElementById('category');
-    catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
-    setDefaultTimesToPrev5Min();
+    renderCategorySelectors();
+    renderTipsContent();
+    setDefaultStartOnly();
     renderAll();
     if (state.gasUrl) {
       syncFromSheet();
